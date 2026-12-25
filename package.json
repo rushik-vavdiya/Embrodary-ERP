@@ -1,0 +1,18 @@
+{
+  "name": "surat-embroidery-erp",
+  "private": true,
+  "scripts": {
+    "install-all": "npm --prefix server install && npm --prefix client install",
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "create-admin": "npm --prefix server run create-admin --",
+    "new-module": "node server/scripts/new-module.js",
+    "new-page": "node client/scripts/new-page.js",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "seed": "npm --prefix server run seed --",
+    "seed-account": "npm --prefix server run seed-account",
+    "temp-db": "npm --prefix server run temp-db",
+    "rename-role": "npm --prefix server run rename-role --"
+  }
+}

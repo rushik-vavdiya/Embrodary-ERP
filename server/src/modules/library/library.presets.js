@@ -1,0 +1,47 @@
+// Starter values copied into a new business. They are ordinary records after that: the
+// owner can edit, disable or add to every one. Prices are rough starting points in paise.
+const code = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+const rows = (type, keys, list) => list.map(([name, ...v]) => ({ type, name, code: code(name), attrs: Object.fromEntries(keys.map((k, i) => [k, v[i]]).filter(([, x]) => x !== undefined)) }));
+
+export const libraryPresets = () => [
+  ...rows("machine_type", ["heads", "needles", "maxRpm", "safeRpm", "headSpacing"], [
+    ["Single head", 1, 15, 1200, 900, 0], ["Multi-head flat", 20, 9, 1000, 750, 400], ["Cap", 6, 12, 900, 700, 360], ["Tubular", 6, 15, 1000, 800, 360],
+    ["Long-table", 24, 9, 1000, 750, 330], ["Schiffli", 1, 340, 250, 200, 27], ["Chain stitch", 12, 6, 700, 550, 400], ["Chenille", 8, 6, 700, 550, 400],
+    ["Sequin", 20, 9, 850, 700, 400], ["Cording and coiling", 12, 6, 600, 450, 400], ["Beading", 12, 6, 700, 500, 400], ["Rhinestone", 1, 1, 200, 150, 0],
+    ["Laser cut", 10, 9, 850, 650, 400], ["Quilting", 1, 1, 900, 700, 0], ["Custom", 1, 1, 800, 600, 0],
+  ]),
+  ...rows("attachment", ["purpose", "maxRpm"], [["Single sequin device", "Sequins of one size", 850], ["Multi sequin device", "Two to nine sequin sizes", 800], ["Cording device", "Lays cord or dori", 600], ["Boring device", "Cuts eyelets", 700], ["Taping device", "Sews ribbon and tape", 600], ["Bead device", "Feeds beads", 700], ["Laser device", "Cuts fabric while sewing", 850]]),
+  ...rows("frame", ["width", "height", "shape", "usableWidth", "usableHeight"], [["Border frame 400 × 800", 400, 800, "border", 390, 780], ["Border frame 330 × 1200", 330, 1200, "border", 320, 1180], ["Flat 400 × 450", 400, 450, "rectangle", 380, 430], ["Round 120", 120, 120, "round", 110, 110], ["Round 180", 180, 180, "round", 170, 170], ["Cap 360 × 75", 360, 75, "cap", 340, 65]]),
+  ...rows("needle", ["brand", "system", "size", "point", "life", "cost"], [["DBxK5 65/9 sharp", "Generic", "DBxK5", "65/9", "sharp", 4000000, 1200], ["DBxK5 75/11 sharp", "Generic", "DBxK5", "75/11", "sharp", 5000000, 1200], ["DBxK5 75/11 ballpoint", "Generic", "DBxK5", "75/11", "ballpoint", 5000000, 1300], ["DBxK5 80/12 metallic", "Generic", "DBxK5", "80/12", "light_ballpoint", 3000000, 1800], ["DBxK5 90/14 sharp", "Generic", "DBxK5", "90/14", "sharp", 5000000, 1400]]),
+  ...rows("thread", ["material", "brand", "shade", "hex", "weight", "coneLength", "conePrice"], [
+    ["Red", "viscose_rayon", "Generic", "1147", "#c8102e", "120d/2", 5000, 11000], ["Maroon", "viscose_rayon", "Generic", "1182", "#6d1a36", "120d/2", 5000, 11000], ["Rani pink", "viscose_rayon", "Generic", "1310", "#d6006d", "120d/2", 5000, 11000],
+    ["Orange", "viscose_rayon", "Generic", "1078", "#ef7d00", "120d/2", 5000, 11000], ["Yellow", "viscose_rayon", "Generic", "1023", "#ffd100", "120d/2", 5000, 11000], ["Parrot green", "viscose_rayon", "Generic", "1049", "#4cae33", "120d/2", 5000, 11000],
+    ["Bottle green", "viscose_rayon", "Generic", "1174", "#0b4f36", "120d/2", 5000, 11000], ["Firozi", "viscose_rayon", "Generic", "1094", "#00a6b6", "120d/2", 5000, 11000], ["Royal blue", "viscose_rayon", "Generic", "1134", "#1f3fa6", "120d/2", 5000, 11000],
+    ["Navy", "viscose_rayon", "Generic", "1043", "#14213d", "120d/2", 5000, 11000], ["Purple", "viscose_rayon", "Generic", "1122", "#5b2a86", "120d/2", 5000, 11000], ["White", "polyester", "Generic", "1801", "#ffffff", "120d/2", 5000, 9500],
+    ["Black", "polyester", "Generic", "1800", "#111111", "120d/2", 5000, 9500], ["Cream", "cotton", "Generic", "0870", "#f2e6c9", "30", 3000, 14000], ["Silk ivory", "silk", "Generic", "S101", "#fff6e0", "40", 2000, 32000],
+    ["Gold zari", "zari", "Generic", "Z01", "#d4a017", "1/109", 4000, 18000], ["Silver zari", "zari", "Generic", "Z02", "#c0c0c0", "1/109", 4000, 18000], ["Copper metallic", "metallic", "Generic", "M05", "#b87333", "40", 3000, 21000], ["Transparent nylon", "nylon", "Generic", "N00", "#e8eef0", "0.12mm", 5000, 9000],
+  ]),
+  ...rows("bobbin", ["material", "weight", "length", "cost"], [["Polyester bobbin 75d/2", "Polyester", "75d/2", 10000, 12000], ["Cotton bobbin 80/2", "Cotton", "80/2", 5000, 9000]]),
+  ...rows("backing", ["kind", "weight", "cost", "fabrics"], [["Cut-away 50 gsm", "cut_away", 50, 1800, "Knits, T-shirt, georgette"], ["Tear-away 40 gsm", "tear_away", 40, 1200, "Cotton, denim, cap"], ["Water-soluble film", "water_soluble", 35, 2200, "Net, organza, chiffon"], ["Heat-away film", "heat_away", 30, 2600, "Velvet, net"], ["Topping film", "topping", 20, 900, "Velvet, terry"]]),
+  ...rows("sequin", ["shape", "size", "hex", "pack", "cost"], [["Flat round 3 mm gold", "Flat round", 3, "#d4a017", 100000, 28000], ["Flat round 5 mm silver", "Flat round", 5, "#c0c0c0", 50000, 26000], ["Cup 4 mm multicolour", "Cup", 4, "#a855f7", 75000, 30000]]),
+  ...rows("bead", ["shape", "size", "hex", "pack", "cost"], [["Round bead 2 mm", "Round", 2, "#f5f5f4", 20000, 24000], ["Tube bead 4 mm", "Tube", 4, "#d4a017", 10000, 26000]]),
+  ...rows("cord", ["size", "hex", "length", "cost"], [["Zari dori 1 mm", 1, "#d4a017", 1000, 45000], ["Cotton cord 2 mm", 2, "#f2e6c9", 500, 30000]]),
+  ...rows("fabric", ["density", "underlay", "pull", "rpm", "needle", "backing"], [
+    ["Georgette", 0.45, "edge", 0.3, 700, "dbxk5_65_9_sharp", "cut_away_50_gsm"], ["Chiffon", 0.5, "edge", 0.3, 650, "dbxk5_65_9_sharp", "water_soluble_film"], ["Net", 0.5, "zigzag", 0.35, 650, "dbxk5_75_11_ballpoint", "water_soluble_film"],
+    ["Silk", 0.42, "edge", 0.2, 700, "dbxk5_65_9_sharp", "cut_away_50_gsm"], ["Satin", 0.42, "edge", 0.25, 700, "dbxk5_65_9_sharp", "cut_away_50_gsm"], ["Velvet", 0.38, "zigzag", 0.4, 700, "dbxk5_75_11_ballpoint", "topping_film"],
+    ["Cotton", 0.4, "fill", 0.2, 800, "dbxk5_75_11_sharp", "tear_away_40_gsm"], ["Crepe", 0.45, "edge", 0.25, 700, "dbxk5_65_9_sharp", "cut_away_50_gsm"], ["Organza", 0.5, "centre", 0.25, 650, "dbxk5_65_9_sharp", "water_soluble_film"],
+    ["Denim", 0.38, "fill", 0.2, 800, "dbxk5_90_14_sharp", "tear_away_40_gsm"], ["Knit", 0.4, "zigzag", 0.4, 750, "dbxk5_75_11_ballpoint", "cut_away_50_gsm"], ["Rayon", 0.42, "edge", 0.25, 750, "dbxk5_75_11_sharp", "cut_away_50_gsm"],
+  ]),
+  ...rows("stitch_preset", ["fabric", "stitch", "length", "density", "angle", "width", "underlay", "pull", "tieIn", "tieOff"], [
+    ["Georgette fill", "georgette", "tatami", 4, 0.45, 45, undefined, "edge", 0.3, true, true], ["Georgette satin border", "georgette", "satin", undefined, 0.45, 0, 3, "centre", 0.3, true, true],
+    ["Net satin", "net", "satin", undefined, 0.5, 0, 3, "zigzag", 0.35, true, true], ["Cotton fill", "cotton", "tatami", 4, 0.4, 45, undefined, "fill", 0.2, true, true],
+    ["Velvet fill", "velvet", "tatami", 3.8, 0.38, 45, undefined, "zigzag", 0.4, true, true], ["Silk satin", "silk", "satin", undefined, 0.42, 0, 3, "edge", 0.2, true, true], ["Outline running", "cotton", "running", 2.5, undefined, undefined, undefined, undefined, undefined, true, true],
+  ]),
+  ...rows("product_type", ["parts", "metres"], [["Saree", "Body, pallu, border, blouse", 6.3], ["Dress material", "Top, bottom, dupatta", 5], ["Lehenga", "Skirt, blouse, dupatta", 6], ["Dupatta", "Body, border", 2.4], ["Kurti", "Front, back, sleeve", 2.5], ["Suit", "Top, bottom", 4.5], ["Patch", "", 0.1], ["Badge", "", 0.05], ["Cap", "Front, side", 0], ["T-shirt", "Chest, back, sleeve", 0], ["Home textile", "", 2.5], ["Lace", "", 9]]),
+  ...rows("work_type", ["process"], [["Thread work", "Thread"], ["Zari work", "Zari"], ["Sequin work", "Thread, sequin"], ["Cording work", "Thread, cord"], ["Appliqué", "Thread, fabric patch"], ["Mirror work", "Thread, mirror"], ["Stone work", "Thread, stone"], ["Multi-process", "Thread, zari, sequin, cord"]]),
+  ...rows("defect", ["severity", "responsibility"], [["Thread break", "minor", "machine"], ["Needle mark", "minor", "machine"], ["Puckering", "major", "design"], ["Misalignment", "major", "operator"], ["Missed sequin", "minor", "machine"], ["Oil stain", "major", "machine"], ["Fabric damage", "critical", "operator"]]),
+  ...rows("downtime", ["status", "planned"], [["Thread break stop", "thread_change", false], ["Thread colour change", "thread_change", true], ["Design change", "design_change", true], ["Power cut", "offline", false], ["Machine breakdown", "breakdown", false], ["Operator absent", "idle", false], ["No material", "idle", false], ["Planned maintenance", "maintenance", true], ["Frame setup", "setup", true]]),
+  ...rows("unit", ["dimension", "factor", "base"], [["Millimetre", "length", 0.001, "metre"], ["Inch", "length", 0.0254, "metre"], ["Metre", "length", 1, "metre"], ["Yard", "length", 0.9144, "metre"], ["Piece", "count", 1, "piece"], ["Taka", "length", 100, "metre"], ["Than", "length", 40, "metre"], ["Cone", "count", 1, "piece"], ["Kilogram", "weight", 1, "kilogram"], ["Box", "count", 1, "piece"]]),
+  ...rows("tax_rate", ["rate", "hsn"], [["No tax", 0, ""], ["GST 5%", 5, ""], ["GST 12%", 12, ""], ["GST 18%", 18, ""]]),
+  ...rows("expense_category", ["group"], [["Electricity", "direct"], ["Consumables", "direct"], ["Repairs and maintenance", "direct"], ["Freight and transport", "direct"], ["Rent", "operating"], ["Office", "operating"], ["Telephone and internet", "operating"], ["Staff welfare", "operating"], ["Professional fees", "operating"], ["Bank charges", "finance"], ["Interest", "finance"], ["Income tax", "tax"], ["Other", "operating"]]),
+];

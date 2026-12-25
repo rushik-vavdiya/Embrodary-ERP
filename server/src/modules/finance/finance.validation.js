@@ -1,0 +1,20 @@
+import { count, dayField, name, objectId, optDay, optId, paise, percent, positive, qty, str, z } from "../../core/validation.js";
+
+const money = paise.refine((v) => v > 0, "Must be more than zero");
+const line = z.object({ orderId: optId, itemId: optId, description: str(300).min(1, "This field is required"), hsn: str(12).optional(), qty: positive, unit: str(20).optional(), rate: paise, amount: paise.optional(), taxRate: percent.default(0), formula: str(300).optional() });
+export const invoice = z.object({ partyId: objectId, day: dayField, dueDay: optDay, branchId: optId, interstate: z.boolean().optional(), discountInput: paise.optional(), challanIds: z.array(objectId).max(100).optional(), lines: z.array(line).min(1, "Add at least one line").max(200), notes: str(1000).optional(), terms: str(1000).optional() });
+export const creditNote = z.object({ day: dayField, reason: str(300).min(3, "Give a reason"), lines: z.array(z.object({ index: z.number().int().min(0), amount: money })).min(1, "Add at least one line") });
+const allocations = z.array(z.object({ invoiceId: objectId, amount: money })).max(200);
+export const payment = z.object({ direction: z.enum(["in", "out"]), partyId: objectId, accountId: objectId, day: dayField, amount: money, mode: z.enum(["cash", "bank", "upi", "cheque", "card"]), reference: str(100).optional(), notes: str(500).optional(), allocations: allocations.optional() });
+export const allocate = z.object({ allocations: allocations.min(1, "Choose at least one invoice") });
+const accountBase = z.object({ name, type: z.enum(["cash", "bank", "upi"]), details: str(300).optional() });
+export const account = accountBase.extend({ openingBalance: z.number().int().min(-1e13).max(1e13).optional() });
+export const accountUpdate = accountBase.partial();
+export const entry = z.object({ type: z.enum(["transfer", "capital", "drawing", "other_income"]), day: dayField, accountId: objectId, toAccountId: optId, amount: money, notes: str(300).optional() });
+export const depreciation = z.object({ month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Enter a valid month") });
+const billList = z.array(z.object({ fileId: objectId, name: str(120).optional() })).max(5);
+export const bills = z.object({ bills: billList.min(1, "Choose a bill photo or PDF") });
+export const expense = z.object({ bills: billList.optional(), kind: z.enum(["expense", "asset"]).default("expense"), day: dayField, categoryId: optId, amount: money, taxRate: percent.optional(), partyId: optId, accountId: optId, machineId: optId, orderId: optId, branchId: optId, reference: str(100).optional(), notes: str(500).optional() });
+export const loan = z.object({ name, lender: str().optional(), principal: money, annualRate: percent, months: count.min(1).max(480), startDay: dayField, accountId: objectId, notes: str(500).optional() });
+export const emi = z.object({ day: dayField, accountId: objectId });
+export { qty };

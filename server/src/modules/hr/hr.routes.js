@@ -1,0 +1,33 @@
+import { Router } from "express";
+import { validate } from "../../middlewares/validate.middleware.js";
+import { can, canAny } from "../../core/context.js";
+import { crudRoutes } from "../../core/crud.js";
+import { reason } from "../../core/validation.js";
+import * as c from "./hr.controller.js";
+import * as s from "./hr.validation.js";
+
+const router = Router();
+const people = canAny(["employees", "view"], ["production", "create"], ["machines", "edit"]);
+router.get("/shifts", c.shifts.list); // shift names are needed by every production form
+router.use("/shifts", crudRoutes("settings", c.shifts, { create: s.shift, update: s.shift.partial() }));
+router.use("/holidays", crudRoutes("attendance", c.holidays, { create: s.holiday, update: s.holiday.partial() }));
+router.get("/employees", people, c.employees.list);
+router.get("/employees/productivity", can("employees"), c.productivity);
+router.use("/employees", crudRoutes("employees", c.employees, { create: s.employee, update: s.employee.partial() }));
+router.post("/leaves/:id/decide", can("attendance", "approve"), validate(s.decide), c.leaves.decide);
+router.use("/leaves", crudRoutes("attendance", c.leaves, { create: s.leave }));
+router.get("/attendance", can("attendance"), c.attendance.day);
+router.get("/attendance/month", can("attendance"), c.attendance.month);
+router.post("/attendance", can("attendance", "create"), validate(s.attendance), c.attendance.save);
+router.get("/advances", can("payroll"), c.advances.list);
+router.post("/advances", can("payroll", "create"), validate(s.advance), c.advances.create);
+router.post("/advances/:id/reverse", can("payroll", "approve"), validate(reason), c.advances.reverse);
+router.get("/salaries", can("payroll"), c.salaries.list);
+router.get("/salaries/export", can("payroll", "export"), c.salaries.export);
+router.post("/salaries/run", can("payroll", "create"), validate(s.run), c.salaries.run);
+router.get("/salaries/:id", can("payroll"), c.salaries.get);
+router.patch("/salaries/:id", can("payroll", "create"), validate(s.salaryEdit), c.salaries.edit);
+router.post("/salaries/:id/post", can("payroll", "approve"), c.salaries.post);
+router.post("/salaries/:id/pay", can("payroll", "approve"), validate(s.pay), c.salaries.pay);
+router.post("/salaries/:id/reverse", can("payroll", "approve"), validate(reason), c.salaries.reverse);
+export default router;

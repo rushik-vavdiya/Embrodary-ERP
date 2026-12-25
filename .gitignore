@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Secrets: never commit real settings (use .env.example instead)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Build output and caches
+dist/
+build/
+.vite/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary files
+tmp/
+*.tmp
+*.swp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/

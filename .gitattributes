@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.dst binary
+*.exp binary
+*.dsb binary
+*.jef binary
+*.pes binary
+*.ttf binary
+*.png binary
+*.wasm binary
